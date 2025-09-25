@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز التجميل الفاخر - حجز موعد</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8a6ddf;
+            --secondary-color: #6c5ce7;
+            --accent-color: #fd79a8;
+            --dark-color: #2d3436;
+            --light-color: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', 'Arial', sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* شريط التنقل المتحرك */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            padding: 15px 0;
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        /* قسم الهيرو المتحرك */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            opacity: 0.2;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .btn-hero {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* بطاقات الخدمات المتحركة */
+        .services-section {
+            padding: 100px 0;
+            background: var(--light-color);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 2px;
+        }
+        
+        .service-card {
+            transition: all 0.4s ease;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+            background: white;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        /* نموذج الحجز المتحرك */
+        .booking-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .booking-form {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .booking-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(138, 109, 223, 0.25);
+        }
+        
+        .btn-booking {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-booking:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(138, 109, 223, 0.3);
+        }
+        
+        /* قسم الاتصال */
+        .contact-section {
+            padding: 100px 0;
+            background: var(--dark-color);
+            color: white;
+        }
+        
+        .
+        contact-item {
+            text-align: center;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+        
+        /* الفوتر */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        
+        /* تأثيرات التمرير */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* الرسوم المتحركة */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* رسالة التأكيد */
+        .confirmation-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 2000;
+            transition: all 0.4s ease;
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .confirmation-message.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .confirmation-icon {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* لوحة التحكم */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 3000;
+            overflow-y: auto;
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            width: 250px;
+        }
+        
+        .main-content {
+            margin-right: 250px;
+            padding: 20px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .appointment-card {
+            border-right: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .appointment-card:hover {
+            transform: translateX(-5px);
+        }
+        
+        .status-pending { border-color: #ffc107; }
+        .status-confirmed { border-color: #28a745; }
+        .status-cancelled { border-color: #dc3545; }
+        .status-completed { border-color: #6c757d; }
+        
+        .badge-pending { background-color: #ffc107; }
+        .badge-confirmed { background-color: #28a745; }
+        .badge-cancelled { background-color: #dc3545; }
+        .badge-completed { background-color: #6c757d; }
+        
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .admin-link {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #333;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            z-index: 1000;
+            font-size: 14px;
+        }
+        
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .booking-form {
+                padding: 30px 20px;
+            }
+            
+            .navbar-nav {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+            
+            .main-content {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- زر الدخول للإدارة -->
+<a href="#" class="admin-link" id="adminToggle">
+    <i class="fas fa-cog"></i> لوحة التحكم
+</a>
+
+<!-- زر العودة للأعلى -->
+<div class="back-to-top">
+    <i class="fas fa-chevron-up"></i>
+</div>
+
+<!-- رسالة التأكيد -->
+<div class="overlay"></div>
+<div class="confirmation-message">
+    <div class="confirmation-icon">
+        <i class="fas fa-check-circle"></i>
+    </div>
+    <h3>تم الحجز بنجاح!</h3>
+    <p>سنقوم بالاتصال بك خلال 24 ساعة لتأكيد الموعد</p>
+    <button class="btn btn-primary mt-3" id="closeConfirmation">موافق</button>
+</div>
+
+<!-- لوحة التحكم -->
+<div class="admin-panel" id="adminPanel">
+    <!-- صفحة الدخول -->
+    <div id="loginPage" class="login-container">
+        <h3 class="text-center mb-4">دخول المسؤول</h3>
+        <form id="loginForm">
+            <div class="mb-3">
+                <label for="username" class="form-label">اسم المستخدم</label>
+                <input type="text" class="form-control" id="username" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">كلمة المرور</label>
+                <input type="password" class="form-control" id="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">دخول</button>
+        </form>
+    </div>
+
+    <!-- لوحة التحكم الرئيسية -->
+    <div id="dashboard" style="display: none;">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar">
+            <div class="p-4">
+                <h4 class="text-center">
+                    <i class="fas fa-spa me-2"></i>مركز الجمال
+                </h4>
+                <hr class="bg-white">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link text-white active" href="#">
+                            <i class="fas fa-calendar-alt me-2"></i>الحجوزات
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#">
+                            <i class="fas fa-chart-bar me-2"></i>الإحصائيات
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#" id="backToSite">
+                            <i class="fas fa-home me-2"></i>العودة للموقع
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt me-2"></i>تسجيل خروج
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>إدارة الحجوزات</h3>
+                <div class="btn-group">
+                    <button class="btn btn-outline-primary active" data-filter="all">الكل</button>
+                    <button class="btn btn-outline-primary" data-filter="pending">معلق</button>
+                    <button class="btn btn-outline-primary" data-filter="confirmed">مؤكد</button>
+                    <button class="btn btn-outline-primary" data-filter="cancelled">ملغي</button>
+                </div>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="dashboard-card text-center">
+                        <h5 class="text-primary">إجمالي الحجوزات</h5>
+                        <h3 id="totalAppointments">0</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="dashboard-card text-center">
+                        <h5 class="text-warning">حجوزات معلقة</h5>
+                        <h3 id="pendingAppointments">0</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="dashboard-card text-center">
+                        <h5 class="text-success">حجوزات مؤكدة</h5>
+                        <h3 id="confirmedAppointments">0</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="dashboard-card text-center">
+                        <h5 class="text-danger">حجوزات ملغاة</h5>
+                        <h3 id="cancelledAppointments">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قائمة الحجوزات -->
+            <div class="dashboard-card">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم العميل</th>
+                                <th>الهاتف</th>
+                                <th>الخدمة</th>
+                                <th>التاريخ والوقت</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsTable">
+                            <!-- الحجوزات تظهر هنا عبر JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- الموقع الرئيسي -->
+<div id="mainSite">
+<!-- شريط التنقل -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-spa me-2"></i>مركز الجمال
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">الرئيسية</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services">الخدمات</a></li>
+                <li class="nav-item"><a class="nav-link" href="#booking">حجز موعد</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- قسم الهيرو -->
+<section id="home" class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">مركز التجميل الفاخر</h1>
+            <p class="hero-subtitle">اهتمام فائق بجمالك وأناقتك مع أفضل الخبراء والمختصين</p>
+            <a href="#booking" class="btn btn-hero pulse">احجز موعدك الآن</a>
+        </div>
+    </div>
+</section>
+
+<!-- قسم الخدمات -->
+<section id="services" class="services-section">
+    <div class="container">
+        <h2 class="section-title">خدماتنا المميزة</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card service-card">
+                    <div class="card-body text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h5 class="card-title">قص وتصفيف الشعر</h5>
+                        <p class="card-text">أحدث قصات الشعر وتصفيفات عصرية تناسبك بأسعار مناسبة وجودة عالية</p>
+                        <div class="service-price">50 دينار</div>
+                        <button class="btn btn-outline-primary mt-3 book-service" data-service="قص وتصفيف الشعر - 50 دينار">احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card">
+                    <div class="card-body text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h5 class="card-title">مكياج احترافي</h5>
+                        <p class="card-text">مكياج متكامل لمناسباتك الخاصة بأفضل المنتجات وأحدث التقنيات</p>
+                        <div class="service-price">80 دينار</div>
+                        <button class="btn btn-outline-primary mt-3 book-service" data-service="مكياج احترافي - 80 دينار">احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card">
+                    <div class="card-body text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-hand-sparkles"></i>
+                        </div>
+                        <h5 class="card-title">العناية بالأظافر</h5>
+                        <p class="card-text">مانيكير وباديكير بأفضل الخامات والعناية الفائقة لليدين والقدمين</p>
+                        <div class="service-price">35 دينار</div>
+                        <button class="btn btn-outline-primary mt-3 book-service" data-service="العناية بالأظافر - 35 دينار">احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- نموذج الحجز -->
+<section id="booking" class="booking-section">
+    <div class="container">
+        <h2 class="section-title">حجز موعد</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="booking-form fade-in">
+                    <form id="appointmentForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">الاسم الكامل</label>
+                                <input type="text" class="form-control" id="name" required>
+                                <div class="invalid-feedback">يرجى إدخال الاسم الكامل</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">رقم الهاتف</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                                <div class="invalid-feedback">يرجى إدخال رقم هاتف صحيح</div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="email">
+                                <div class="invalid-feedback">يرجى إدخال بريد إلكتروني صحيح</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="service" class="form-label">نوع الخدمة</label>
+                                <select class="form-select" id="service" required>
+                                    <option value="">اختر الخدمة</option>
+                                    <option value="قص وتصفيف الشعر - 50 دينار">قص وتصفيف الشعر - 50 دينار</option>
+                                    <option value="مكياج احترافي - 80 دينار">مكياج احترافي - 80 دينار</option>
+                                    <option value="العناية بالأظافر - 35 دينار">العناية بالأظافر - 35 دينار</option>
+                                    <option value="علاجات البشرة - 60 دينار">علاجات البشرة - 60 دينار</option>
+                                    <option value="صبغة شعر - 45 دينار">صبغة شعر - 45 دينار</option>
+                                </select>
+                                <div class="invalid-feedback">يرجى اختيار خدمة</div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="date" class="form-label">التاريخ</label>
+                                <input type="date" class="form-control" id="date" required>
+                                <div class="invalid-feedback">يرجى اختيار تاريخ</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="time" class="form-label">الوقت</label>
+                                <input type="time" class="form-control" id="time" required>
+                                <div class="invalid-feedback">يرجى اختيار وقت</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">ملاحظات إضافية</label>
+                            <textarea class="form-control" id="notes" rows="3" placeholder="أي متطلبات خاصة أو استفسارات..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-booking">
+                            <i class="fas fa-calendar-check me-2"></i>تأكيد الحجز
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- قسم اتصل بنا -->
+<section id="contact" class="contact-section">
+    <div class="container">
+        <h2 class="section-title text-white">اتصل بنا</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h5>العنوان</h5>
+                    <p>شارع المدينة المنورة، عمان، الأردن</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h5>الهاتف</h5>
+                    <p>+962 7 9000 0000</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h5>البريد الإلكتروني</h5>
+                    <p>info@beautycenter.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- الفوتر -->
+<footer>
+    <div class="container text-center">
+        <div class="social-links mb-4">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>&copy; 2024 مركز الجمال. جميع الحقوق محفوظة.</p>
+    </div>
+</footer>
+</div>
+
+<!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// =============================================
+// إعدادات النظام
+// =============================================
+const ADMIN_CREDENTIALS = {
+username: "admin",
+password: "123456"
+};
+
+// =============================================
+// دوال إدارة الحجوزات
+// =============================================
+function getAppointments() {
+return JSON.parse(localStorage.getItem('beautySalonAppointments')) || [];
+}
+
+function saveAppointments(appointments) {
+localStorage.setItem('beautySalonAppointments', JSON.stringify(appointments));
+}
+
+function saveAppointment(formData) {
+const appointments = getAppointments();
+
+const newAppointment = {
+    id: Date.now(),
+    name: formData.name,
+    phone: formData.phone,
+    email: formData.email,
+    service: formData.service,
+    date: formData.date,
+    time: formData.time,
+    notes: formData.notes,
+    status: 'pending',
+    createdAt: new Date().toLocaleString('ar-EG')
+};
+
+appointments.push(newAppointment);
+saveAppointments(appointments);
+
+return newAppointment;
+}
+
+// =============================================
+// دوال لوحة التحكم
+// =============================================
+function loadAppointments(filter = 'all') {
+const appointments = getAppointments();
+const tableBody = document.getElementById('appointmentsTable');
+tableBody.innerHTML = '';
+
+updateStatistics(appointments);
+
+const filteredAppointments = filter === 'all' 
+    ? appointments 
+    : appointments.filter(apt => apt.status === filter);
+
+if (filteredAppointments.length === 0) {
+    tableBody.innerHTML = '<tr><td colspan="7" class="text-center">لا توجد حجوزات</td></tr>';
+    return;
+}
+
+filteredAppointments.
+forEach((appointment, index) => {
+        const row = document.createElement('tr');
+        row.className = `appointment-card status-${appointment.status}`;
+        
+        row.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${appointment.name}</td>
+            <td>${appointment.phone}</td>
+            <td>${appointment.service}</td>
+            <td>${appointment.date} - ${appointment.time}</td>
+            <td>
+                <span class="badge badge-${appointment.status}">
+                    ${getStatusText(appointment.status)}
+                </span>
+            </td>
+            <td>
+                <div class="btn-group btn-group-sm">
+                    ${appointment.status === 'pending' ? `
+                        <button class="btn btn-success" onclick="updateStatus(${appointment.id}, 'confirmed')">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-danger" onclick="updateStatus(${appointment.id}, 'cancelled')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    ` : ''}
+                    <button class="btn btn-info" onclick="viewDetails(${appointment.id})">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn btn-danger" onclick="deleteAppointment(${appointment.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </td>
+        `;
+        
+        tableBody.appendChild(row);
+    });
+}
+
+function updateStatistics(appointments) {
+    document.getElementById('totalAppointments').textContent = appointments.length;
+    document.getElementById('pendingAppointments').textContent = 
+        appointments.filter(apt => apt.status === 'pending').length;
+    document.getElementById('confirmedAppointments').textContent = 
+        appointments.filter(apt => apt.status === 'confirmed').length;
+    document.getElementById('cancelledAppointments').textContent = 
+        appointments.filter(apt => apt.status === 'cancelled').length;
+}
+
+function getStatusText(status) {
+    const statusTexts = {
+        'pending': 'معلق',
+        'confirmed': 'مؤكد',
+        'cancelled': 'ملغي',
+        'completed': 'مكتمل'
+    };
+    return statusTexts[status] || status;
+}
+
+function updateStatus(appointmentId, newStatus) {
+    const appointments = getAppointments();
+    const appointmentIndex = appointments.findIndex(apt => apt.id === appointmentId);
+    
+    if (appointmentIndex !== -1) {
+        appointments[appointmentIndex].status = newStatus;
+        saveAppointments(appointments);
+        loadAppointments();
+        alert(`تم تحديث حالة الحجز إلى "${getStatusText(newStatus)}"`);
+    }
+}
+
+function deleteAppointment(appointmentId) {
+    if (confirm('هل أنت متأكد من حذف هذا الحجز؟')) {
+        const appointments = getAppointments();
+        const filteredAppointments = appointments.filter(apt => apt.id !== appointmentId);
+        saveAppointments(filteredAppointments);
+        loadAppointments();
+        alert('تم حذف الحجز بنجاح');
+    }
+}
+
+function viewDetails(appointmentId) {
+    const appointments = getAppointments();
+    const appointment = appointments.find(apt => apt.id === appointmentId);
+    
+    if (appointment) {
+        const details = `
+الاسم: ${appointment.name}
+الهاتف: ${appointment.phone}
+البريد: ${appointment.email || 'غير محدد'}
+الخدمة: ${appointment.service}
+التاريخ: ${appointment.date}
+الوقت: ${appointment.time}
+الحالة: ${getStatusText(appointment.status)}
+الملاحظات: ${appointment.notes || 'لا يوجد'}
+        `;
+        
+        alert(details);
+    }
+}
+
+// =============================================
+// أحداث الموقع الرئيسي
+// =============================================
+document.addEventListener('DOMContentLoaded', function() {
+    // تعيين الحد الأدنى للتاريخ
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').min = today;
+    
+    // تأثيرات التمرير لشريط التنقل
+    window.
+    addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+        
+        const backToTop = document.querySelector('.back-to-top');
+        if (window.scrollY > 300) {
+            backToTop.classList.add('active');
+        } else {
+            backToTop.classList.remove('active');
+        }
+    });
+    
+    // تأثيرات الظهور عند التمرير
+    const fadeElements = document.querySelectorAll('.fade-in, .service-card');
+    const fadeInOnScroll = function() {
+        fadeElements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+            
+            if (elementTop < window.innerHeight - elementVisible) {
+                element.classList.add('visible');
+            }
+        });
+    };
+    
+    window.addEventListener('scroll', fadeInOnScroll);
+    fadeInOnScroll();
+    
+    // النقر على زر العودة للأعلى
+    document.querySelector('.back-to-top').addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    // إرسال النموذج
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let isValid = true;
+        const inputs = this.querySelectorAll('input[required], select[required]');
+        
+        inputs.forEach(input => {
+            if (!input.value) {
+                input.classList.add('is-invalid');
+                isValid = false;
+            } else {
+                input.classList.remove('is-invalid');
+            }
+        });
+        
+        if (isValid) {
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                service: document.getElementById('service').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                notes: document.getElementById('notes').value
+            };
+            
+            saveAppointment(formData);
+            
+            document.querySelector('.confirmation-message').classList.add('active');
+            document.querySelector('.overlay').classList.add('active');
+            this.reset();
+            document.getElementById('date').min = today;
+        }
+    });
+    
+    // إغلاق رسالة التأكيد
+    document.getElementById('closeConfirmation').addEventListener('click', function() {
+        document.querySelector('.confirmation-message').classList.remove('active');
+        document.querySelector('.overlay').classList.remove('active');
+    });
+    
+    document.querySelector('.overlay').addEventListener('click', function() {
+        document.querySelector('.confirmation-message').classList.remove('active');
+        this.classList.remove('active');
+    });
+    
+    // النقر على أزرار "احجز الآن" في قسم الخدمات
+    document.querySelectorAll('.book-service').forEach(button => {
+        button.addEventListener('click', function() {
+            const serviceName = this.getAttribute('data-service');
+            document.getElementById('service').value = serviceName;
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+    
+    // التمرير السلس للروابط
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+});
+// =============================================
+// أحداث لوحة التحكم
+// =============================================
+document.getElementById('adminToggle').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('adminPanel').style.display = 'block';
+    document.getElementById('mainSite').style.display = 'none';
+});
+
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    
+    if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        loadAppointments();
+    } else {
+        alert('اسم المستخدم أو كلمة المرور غير صحيحة');
+    }
+});
+
+document.querySelectorAll('[data-filter]').forEach(button => {
+    button.addEventListener('click', function() {
+        document.querySelectorAll('[data-filter]').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        this.classList.add('active');
+        loadAppointments(this.dataset.filter);
+    });
+});
+
+document.getElementById('logoutBtn').addEventListener('click', function() {
+    if (confirm('هل تريد تسجيل الخروج؟')) {
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('loginPage').style.display = 'block';
+        document.getElementById('loginForm').reset();
+    }
+});
+
+document.getElementById('backToSite').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('mainSite').style.display = 'block';
+});
+</script>
+</body>
+</html>
